@@ -27,7 +27,7 @@ public sealed class TimeslotAdministrationSpecs(MockInterviewsWebApplicationFact
         var html = await response.Content.ReadAsStringAsync();
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("Create form event", html);
-        Assert.Contains($"value=\"{@event.Id}\" selected", html);
+        Assert.Contains($"selected=\"selected\" value=\"{@event.Id}\"", html);
         Assert.Contains("value=\"-1\"", html);
     }
 }

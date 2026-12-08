@@ -456,11 +456,16 @@ namespace MockInterviews.Controllers
                 var timeslot = new InterviewerTimeslot
                 {
                     TimeslotId = id,
-                    Timeslot = selectedTimeslotsById[id],
                     InterviewerSignupId = post.Id
                 };
                 _context.Add(timeslot);
-                emailTimes.Add(timeslot);
+                emailTimes.Add(new InterviewerTimeslot
+                {
+                    TimeslotId = id,
+                    Timeslot = selectedTimeslotsById[id],
+                    InterviewerSignupId = post.Id,
+                    InterviewerSignup = post
+                });
             }
             await _context.SaveChangesAsync();
 
