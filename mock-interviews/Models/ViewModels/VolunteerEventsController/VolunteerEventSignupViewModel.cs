@@ -1,6 +1,6 @@
-using MockInterviews.Models.ViewModels.Shared;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MockInterviews.Models.ViewModels.Shared;
 
 namespace MockInterviews.Models.ViewModels.VolunteerEventsController
 {
