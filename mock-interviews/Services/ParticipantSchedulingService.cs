@@ -67,20 +67,24 @@ public sealed class ParticipantSchedulingService(MockInterviewsDbContext context
     {
         var selected = selectedTimeslotIds?.ToHashSet() ?? [];
         return timeslots
-            .GroupBy(timeslot => timeslot.Event)
-            .OrderBy(group => group.Key.Date)
-            .ThenBy(group => group.Key.Name)
-            .Select(group => new EventDaySelectionViewModel(
-                group.Key.Id,
-                group.Key.Name,
-                group.Key.Date,
-                group.OrderBy(timeslot => timeslot.Time)
-                    .Select(timeslot => new TimeslotSelectionViewModel(
-                        timeslot.Id,
-                        timeslot.Time,
-                        timeslot.Time.AddMinutes(30),
-                        selected.Contains(timeslot.Id)))
-                    .ToList()))
+            .GroupBy(timeslot => timeslot.EventId)
+            .Select(group =>
+            {
+                var @event = group.First().Event;
+                return new EventDaySelectionViewModel(
+                    @event.Id,
+                    @event.Name,
+                    @event.Date,
+                    group.OrderBy(timeslot => timeslot.Time)
+                        .Select(timeslot => new TimeslotSelectionViewModel(
+                            timeslot.Id,
+                            timeslot.Time,
+                            timeslot.Time.AddMinutes(30),
+                            selected.Contains(timeslot.Id)))
+                        .ToList());
+            })
+            .OrderBy(day => day.Date)
+            .ThenBy(day => day.Name)
             .ToList();
     }
 }
