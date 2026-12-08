@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-readonly TAILWIND_VERSION="4.3.3"
+readonly TAILWIND_VERSION="4.3.5"
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly REPOSITORY_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 readonly INPUT_FILE="${REPOSITORY_ROOT}/mock-interviews/Styles/tailwind.css"
@@ -20,19 +20,19 @@ resolve_asset() {
     case "${os}/${architecture}" in
         Darwin/arm64)
             TAILWIND_ASSET="tailwindcss-macos-arm64"
-            TAILWIND_SHA256="cdf646702987a743464dff4d9c60fd4480d1c1e73dd819a9a67f1078815dce9d"
+            TAILWIND_SHA256="f3f4f5d1727e2b693b8f1c9a1492b5dd87008c86ea286bee1589cb458e6235fc"
             ;;
         Darwin/x86_64)
             TAILWIND_ASSET="tailwindcss-macos-x64"
-            TAILWIND_SHA256="7922e0953f2110c05976e3bf58f14e643d90427575e766b7d433f5f80cbee7e1"
+            TAILWIND_SHA256="a63702686a3ed048b3135d84a73be49ea9d47f880c9b20e54b3ef60934ad8cdf"
             ;;
         Linux/aarch64|Linux/arm64)
             TAILWIND_ASSET="tailwindcss-linux-arm64"
-            TAILWIND_SHA256="55fd0b241214eff3de1e8ee4f22796662f2d2e7a49bcfca7477cfd0bac398195"
+            TAILWIND_SHA256="ffcd0d21dbd7c605dc12743ff0c0b47debc963c86b399674084c1c8f2c96ecad"
             ;;
         Linux/x86_64|Linux/amd64)
             TAILWIND_ASSET="tailwindcss-linux-x64"
-            TAILWIND_SHA256="dc61b3ac6b8c9ca874c0cc4c57b2409791a64c5540404ca5f5367360babc313a"
+            TAILWIND_SHA256="e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc"
             ;;
         *)
             echo "Unsupported Tailwind CLI platform: ${os}/${architecture}" >&2
